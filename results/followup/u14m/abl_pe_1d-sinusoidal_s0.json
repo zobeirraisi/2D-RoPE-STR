@@ -1,0 +1,38 @@
+{
+  "checkpoint": "checkpoints_rev1/abl_pe_1d-sinusoidal_s0.pt",
+  "pe_type": "1d_sin",
+  "six": {
+    "IIIT5K": 93.96666666666667,
+    "SVT": 90.41731066460588,
+    "IC13": 92.9064039408867,
+    "IC15": 75.78237843042851,
+    "CUTE80": 87.5,
+    "SVTP": 80.0,
+    "Avg": 86.76212661709796
+  },
+  "u14m": {
+    "Artistic": 40.089086859688194,
+    "Contextless": 37.22721437740693,
+    "Curve": 34.25391591096455,
+    "General": 46.13597885782715,
+    "Multi-Oriented": 4.967129291453616,
+    "Multi-Words": 43.82566585956417,
+    "Salient": 37.7763739734681,
+    "U": 34.89648073291038
+  },
+  "n": {
+    "IIIT5K": 3000,
+    "SVT": 647,
+    "IC13": 1015,
+    "IC15": 2077,
+    "CUTE80": 288,
+    "SVTP": 645,
+    "Artistic": 898,
+    "Contextless": 779,
+    "Curve": 2426,
+    "General": 387472,
+    "Multi-Oriented": 1369,
+    "Multi-Words": 826,
+    "Salient": 1583
+  }
+}

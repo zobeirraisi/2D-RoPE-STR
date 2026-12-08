@@ -1,0 +1,14 @@
+{
+  "row_r2": 0.2380587056977047,
+  "row_lambda": 10000.0,
+  "col_r2": 0.0345348662317847,
+  "col_lambda": 10000.0,
+  "model": "ResNet-50 ImageNet (torchvision DEFAULT), PCA 2048->512",
+  "pe_type": null,
+  "grid": [
+    4,
+    16
+  ],
+  "dim": 512,
+  "n_images": 7672
+}

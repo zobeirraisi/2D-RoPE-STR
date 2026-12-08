@@ -1,0 +1,14 @@
+{
+  "row_r2": 0.8085212862786297,
+  "row_lambda": 10.0,
+  "col_r2": 0.659410165894981,
+  "col_lambda": 10.0,
+  "model": "checkpoints_rev1/abl_pe_2d-rope-ours_s2.pt",
+  "pe_type": "2drope",
+  "grid": [
+    4,
+    16
+  ],
+  "dim": 512,
+  "n_images": 7672
+}

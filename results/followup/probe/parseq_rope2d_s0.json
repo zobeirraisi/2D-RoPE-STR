@@ -1,0 +1,14 @@
+{
+  "row_r2": 0.0021897116936661076,
+  "row_lambda": 1000.0,
+  "col_r2": 0.00045769276858276253,
+  "col_lambda": 10000.0,
+  "model": "runs/parseq_rope2d_s0/checkpoints/final.ckpt",
+  "pe_type": "parseq_rope2d",
+  "grid": [
+    8,
+    16
+  ],
+  "dim": 384,
+  "n_images": 7672
+}

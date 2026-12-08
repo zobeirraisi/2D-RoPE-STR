@@ -1,0 +1,38 @@
+{
+  "checkpoint": "checkpoints_rev1/abl_pe_2d-learnable_s1.pt",
+  "pe_type": "2d_learn",
+  "six": {
+    "IIIT5K": 94.0,
+    "SVT": 89.95363214837712,
+    "IC13": 92.80788177339902,
+    "IC15": 74.77130476649013,
+    "CUTE80": 85.76388888888889,
+    "SVTP": 79.06976744186046,
+    "Avg": 86.06107916983593
+  },
+  "u14m": {
+    "Artistic": 41.648106904231625,
+    "Contextless": 40.821566110397946,
+    "Curve": 32.893652102225886,
+    "General": 45.56303423215097,
+    "Multi-Oriented": 4.747991234477721,
+    "Multi-Words": 43.220338983050844,
+    "Salient": 38.534428300694884,
+    "U": 35.3470168381757
+  },
+  "n": {
+    "IIIT5K": 3000,
+    "SVT": 647,
+    "IC13": 1015,
+    "IC15": 2077,
+    "CUTE80": 288,
+    "SVTP": 645,
+    "Artistic": 898,
+    "Contextless": 779,
+    "Curve": 2426,
+    "General": 387472,
+    "Multi-Oriented": 1369,
+    "Multi-Words": 826,
+    "Salient": 1583
+  }
+}

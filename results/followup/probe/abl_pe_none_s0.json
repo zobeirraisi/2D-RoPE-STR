@@ -1,0 +1,14 @@
+{
+  "row_r2": 0.8064180211002195,
+  "row_lambda": 1.0,
+  "col_r2": 0.7475479336571202,
+  "col_lambda": 1.0,
+  "model": "checkpoints_rev1/abl_pe_none_s0.pt",
+  "pe_type": "none",
+  "grid": [
+    4,
+    16
+  ],
+  "dim": 512,
+  "n_images": 7672
+}

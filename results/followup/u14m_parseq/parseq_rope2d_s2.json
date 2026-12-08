@@ -1,0 +1,38 @@
+{
+  "checkpoint": "runs/parseq_rope2d_s2/checkpoints/final.ckpt",
+  "pos_enc": "rope2d",
+  "six": {
+    "IIIT5K": 96.4,
+    "SVT": 93.35394126738794,
+    "IC13": 95.4679802955665,
+    "IC15": 83.58208955223881,
+    "CUTE80": 92.36111111111111,
+    "SVTP": 89.14728682170542,
+    "Avg": 91.71873484133498
+  },
+  "u14m": {
+    "Artistic": 57.01559020044544,
+    "Contextless": 63.41463414634146,
+    "Curve": 65.12778235779061,
+    "General": 62.34007338227206,
+    "Multi-Oriented": 20.672023374726077,
+    "Multi-Words": 57.52427184466019,
+    "Salient": 71.95198989260896,
+    "U": 56.86376645697783
+  },
+  "n": {
+    "IIIT5k": 3000,
+    "SVT": 647,
+    "IC13_1015": 1015,
+    "IC15_2077": 2077,
+    "CUTE80": 288,
+    "SVTP": 645,
+    "artistic": 898,
+    "contextless": 779,
+    "curve": 2426,
+    "general": 387287,
+    "multi_oriented": 1369,
+    "multi_words": 824,
+    "salient": 1583
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "row_r2": 0.002192986177191103,
+  "row_lambda": 1000.0,
+  "col_r2": 0.0004586225510950781,
+  "col_lambda": 10000.0,
+  "model": "runs/parseq_learned_s0/checkpoints/final.ckpt",
+  "pe_type": "parseq_learned",
+  "grid": [
+    8,
+    16
+  ],
+  "dim": 384,
+  "n_images": 7672
+}

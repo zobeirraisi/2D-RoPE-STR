@@ -1,0 +1,14 @@
+{
+  "row_r2": 0.8213021440583582,
+  "row_lambda": 10.0,
+  "col_r2": 0.7356860101369136,
+  "col_lambda": 10.0,
+  "model": "checkpoints_rev1/abl_pe_1d-learnable_s2.pt",
+  "pe_type": "1d_learn",
+  "grid": [
+    4,
+    16
+  ],
+  "dim": 512,
+  "n_images": 7672
+}

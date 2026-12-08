@@ -1,0 +1,38 @@
+{
+  "checkpoint": "runs/parseq_learned_s2/checkpoints/final.ckpt",
+  "pos_enc": "learned",
+  "six": {
+    "IIIT5K": 96.2,
+    "SVT": 93.19938176197836,
+    "IC13": 95.56650246305419,
+    "IC15": 82.28213769860376,
+    "CUTE80": 91.31944444444444,
+    "SVTP": 87.44186046511628,
+    "Avg": 91.00155447219952
+  },
+  "u14m": {
+    "Artistic": 54.23162583518931,
+    "Contextless": 61.10397946084724,
+    "Curve": 60.01648804616653,
+    "General": 62.312445292509175,
+    "Multi-Oriented": 17.16581446311176,
+    "Multi-Words": 56.79611650485437,
+    "Salient": 69.29879974731523,
+    "U": 54.41789562142766
+  },
+  "n": {
+    "IIIT5k": 3000,
+    "SVT": 647,
+    "IC13_1015": 1015,
+    "IC15_2077": 2077,
+    "CUTE80": 288,
+    "SVTP": 645,
+    "artistic": 898,
+    "contextless": 779,
+    "curve": 2426,
+    "general": 387287,
+    "multi_oriented": 1369,
+    "multi_words": 824,
+    "salient": 1583
+  }
+}

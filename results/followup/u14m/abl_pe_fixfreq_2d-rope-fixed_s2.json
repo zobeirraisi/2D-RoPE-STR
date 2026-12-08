@@ -1,0 +1,38 @@
+{
+  "checkpoint": "checkpoints_rev1/abl_pe_fixfreq_2d-rope-fixed_s2.pt",
+  "pe_type": "2drope",
+  "six": {
+    "IIIT5K": 93.96666666666667,
+    "SVT": 89.79907264296754,
+    "IC13": 92.70935960591133,
+    "IC15": 76.07125662012518,
+    "CUTE80": 87.15277777777777,
+    "SVTP": 80.15503875968992,
+    "Avg": 86.64236201218974
+  },
+  "u14m": {
+    "Artistic": 40.75723830734967,
+    "Contextless": 41.078305519897306,
+    "Curve": 34.171475680131906,
+    "General": 46.36257587645043,
+    "Multi-Oriented": 5.040175310445581,
+    "Multi-Words": 45.883777239709445,
+    "Salient": 38.40808591282375,
+    "U": 35.95737626382972
+  },
+  "n": {
+    "IIIT5K": 3000,
+    "SVT": 647,
+    "IC13": 1015,
+    "IC15": 2077,
+    "CUTE80": 288,
+    "SVTP": 645,
+    "Artistic": 898,
+    "Contextless": 779,
+    "Curve": 2426,
+    "General": 387472,
+    "Multi-Oriented": 1369,
+    "Multi-Words": 826,
+    "Salient": 1583
+  }
+}
