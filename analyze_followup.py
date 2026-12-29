@@ -1,6 +1,6 @@
 """
 Pre-specified contrasts on Union14M-B and the position-probe summary (written before the results
-were read). Reads results/followup/u14m/*.json (STRModel), ../third_party/parseq/results/u14m/*.json
+were read). Reads results/followup/u14m/*.json (STRModel), results/followup/u14m_parseq/*.json
 (PARSeq) and results/followup/probe/*.json; writes results/followup/step2_summary.json and prints a
 Markdown report.
 
@@ -24,10 +24,10 @@ from make_tables import t_crit
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 U14M_DIR = os.path.join(HERE, "results/followup/u14m")
-PARSEQ_DIR = os.path.join(HERE, "../third_party/parseq/results/u14m")
+PARSEQ_DIR = os.path.join(HERE, "results/followup/u14m_parseq")
 PROBE_DIR = os.path.join(HERE, "results/followup/probe")
 REV1 = os.path.join(HERE, "results/rev1")
-PARSEQ_REV1 = os.path.join(HERE, "../third_party/parseq/results")
+PARSEQ_REV1 = os.path.join(HERE, "results/rev1/parseq")
 SEEDS = [0, 1, 2]
 SUBSETS = ["Artistic", "Contextless", "Curve", "General", "Multi-Oriented", "Multi-Words", "Salient"]
 SIX = ["IIIT5K", "SVT", "IC13", "IC15", "CUTE80", "SVTP"]
