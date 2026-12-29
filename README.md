@@ -83,7 +83,8 @@ mv release/full_2drope_best.pt checkpoints/ && mv release/full_*_s0.pt checkpoin
 Each file holds `model` (state dict), `config` (the training arguments, read by `evaluate.py`),
 `iteration`, and `results` (the evaluation output below).
 
-The checkpoints of the 60k-iteration runs are not released; their result files are in `results/`.
+The checkpoints of the 60k-iteration runs and of the PARSeq runs are not released; their result files are
+in `results/`.
 
 ## Data
 
@@ -208,7 +209,7 @@ python eval_geometric.py --data_root data_lmdb_release --out_dir results/rev1/ge
 
 `bash scripts/diagnostics.sh` runs both, and the cross-attention diagnostic below.
 
-## PARSeq with 2D-RoPE (Table 6)
+## PARSeq with 2D-RoPE (Tables 2 and 6)
 
 The experiment uses a modified copy of the official PARSeq code with a 2D-RoPE option for its ViT
 encoder (`model.pos_enc=rope2d`), trained on the same MJ+ST LMDBs with the official synthetic-data
@@ -222,13 +223,35 @@ git -C ../third_party/parseq checkout 1902db0 && git -C ../third_party/parseq ap
 bash scripts/parseq_transfer.sh rope2d:0 learned:0 rope2d:1 learned:1 rope2d:2 learned:2
 ```
 
-Results on Union14M-Benchmark are in `results/followup/u14m_parseq/`. Six standard benchmarks
-(IC13-1015 / IC15-2077), mean ± sd over seeds 0–2:
+Evaluation on Union14M-Benchmark (Table 6) and position probe (PARSeq row of Table 2), in the Python
+environment of the PARSeq checkout:
+
+```bash
+for pos in rope2d learned; do for s in 0 1 2; do
+  python eval_union14m_parseq.py ../third_party/parseq/runs/parseq_${pos}_s$s/checkpoints/final.ckpt \
+      --data_root <data root> --out results/followup/u14m_parseq/parseq_${pos}_s$s.json
+done; done
+python position_probe_parseq.py ../third_party/parseq/runs/parseq_*_s[0-2]/checkpoints/final.ckpt \
+    --eval_root data_lmdb_release/evaluation --out_dir results/followup/probe
+```
+
+`<data root>` needs a folder `test/` with one LMDB (or link) per test set: `IIIT5k`, `SVT`, `IC13_1015`,
+`IC15_2077`, `CUTE80`, `SVTP`, and the seven Union14M-Benchmark folders listed under Data. Set
+`PARSEQ_DIR` if the PARSeq checkout is not in `../third_party/parseq`.
+
+Six standard benchmarks (IC13-1015 / IC15-2077), mean ± sd over seeds 0–2:
 
 | Model | IIIT5K | SVT | IC13 | IC15 | CUTE80 | SVTP | Avg |
 |---|---|---|---|---|---|---|---|
 | PARSeq (learned PE) | 96.28 ± 0.11 | 92.84 ± 0.32 | 95.73 ± 0.15 | 82.47 ± 0.25 | 91.20 ± 0.87 | 87.91 ± 0.81 | 91.07 ± 0.25 |
 | PARSeq + 2D-RoPE | 96.71 ± 0.27 | 92.89 ± 0.56 | 95.93 ± 0.50 | 83.26 ± 0.28 | 93.06 ± 0.69 | 89.04 ± 0.09 | 91.81 ± 0.19 |
+
+## Analysis plan
+
+[`ANALYSIS_PLAN.md`](ANALYSIS_PLAN.md) was written on 2026-12-08, before any of these models was evaluated on
+Union14M-Benchmark. It fixes that evaluation, the position probe, and the contrasts C1 to C4 of
+`analyze_followup.py` with their paired intervals. The family contrasts and the pooled intervals of Table 4 and
+the propositions were formulated after these results were known.
 
 ## Tables and figures of the paper
 
@@ -301,6 +324,7 @@ python make_attention_sbs.py --out fig_attention_sbs.pdf --models \
 | `evaluate.py` | Word accuracy on the six benchmarks, JSON output |
 | `eval_union14m.py` | Word accuracy on the six benchmarks and the seven Union14M-Benchmark subsets |
 | `position_probe.py` | Linear probe of row and column position in the encoder-input tokens |
+| `eval_union14m_parseq.py`, `position_probe_parseq.py` | The same two evaluations for PARSeq |
 | `eval_geometric.py` | Controlled rotation / perspective evaluation |
 | `analyze_followup.py` | Seed-paired contrasts between encodings on Union14M-Benchmark, probe summary |
 | `analyze_encoding_families.py` | Family contrasts (paired and pooled intervals), raster-offset counts, numerical checks of the propositions |
@@ -311,6 +335,7 @@ python make_attention_sbs.py --out fig_attention_sbs.pdf --models \
 | `dataset.py` | LMDB reader, label converter, transforms |
 | `scripts/` | Resumable launchers: full schedule, reduced-schedule studies, diagnostics, PARSeq transfer |
 | `patches/parseq_rope2d.patch` | 2D-RoPE option for PARSeq |
+| `ANALYSIS_PLAN.md` | Analysis plan of the Union14M-Benchmark evaluation and the position probe |
 
 ## Reproducibility
 

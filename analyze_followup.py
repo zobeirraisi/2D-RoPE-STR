@@ -1,6 +1,6 @@
 """
-Pre-specified contrasts on Union14M-B and the position-probe summary (written before the results
-were read). Reads results/followup/u14m/*.json (STRModel), results/followup/u14m_parseq/*.json
+Pre-specified contrasts (ANALYSIS_PLAN.md) on Union14M-B and the position-probe summary (written before
+the results were read). Reads results/followup/u14m/*.json (STRModel), results/followup/u14m_parseq/*.json
 (PARSeq) and results/followup/probe/*.json; writes results/followup/step2_summary.json and prints a
 Markdown report.
 

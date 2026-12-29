@@ -5,7 +5,7 @@ Transformer encoder before any positional encoding is applied?
 Tokens: STRModel = output of ``cnn_proj`` (before the additive PE; RoPE models add none);
 reference = ImageNet-initialized ResNet-50 backbone, 2048-d output reduced by PCA (fitted on the
 probe-training half) to 512 dims. PARSeq tokens are extracted by
-third_party/parseq/position_probe_parseq.py, which reuses the functions below.
+position_probe_parseq.py, which reuses the functions below.
 
 Images: every image of the six benchmarks (IC13-1015/IC15-2077), read in a fixed order, split 50/50
 by image with random seed 0 (the same split for every model). Targets: normalized row r/(H-1) and
